@@ -27,6 +27,10 @@ tiktoken
 
 reportlab
 
+streamlit>=1.57
+pandas
+plotly
+
 pytest
 pytest-asyncio
 httpx
