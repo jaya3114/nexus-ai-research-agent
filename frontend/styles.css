@@ -1,0 +1,102 @@
+:root {
+  --paper: #ffffff;
+  --card: #fbfaf7;
+  --ink: #182338;
+  --connector: #ff9424;
+  --muted-connector: #2b65ce;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.canvas {
+  width: 100vw;
+  min-height: 100vh;
+  padding: 11px 16px;
+}
+
+.plain-text-card {
+  width: 310px;
+  height: 391px;
+  overflow: hidden;
+  border: 1px solid #dedfdc;
+  border-radius: 21px;
+  background: var(--card);
+  box-shadow:
+    0 1px 1px rgb(38 48 61 / 3%),
+    0 10px 24px rgb(38 48 61 / 7%);
+  font-family: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px;
+  gap: 10px;
+}
+
+.code-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  color: #0e2e5e;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.card-header h1 {
+  margin: 0;
+  color: #16243a;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.file-tree {
+  margin: 0;
+  padding: 1px 20px 20px;
+  color: #0c1b32;
+  font-family: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.82;
+  white-space: pre;
+}
+
+.name,
+.folder,
+.init,
+.py,
+.hidden,
+.txt {
+  color: #061733;
+}
+
+.connector {
+  color: var(--connector);
+  font-weight: 500;
+}
+
+.nested {
+  color: #ff9c2a;
+}
