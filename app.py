@@ -201,20 +201,20 @@ if page == "Overview":
                 labels={"value": "Evidence", "variable": "Metric", "session": "Session"},
             )
             fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color="#aaaabd")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         with right:
             st.subheader("Session status")
             status_frame = frame.groupby("status", as_index=False).size()
             fig = px.pie(status_frame, names="status", values="size", hole=.65)
             fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color="#aaaabd")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
 elif page == "New Research":
     st.markdown('<div class="nexus-title">Start new research</div>', unsafe_allow_html=True)
     st.markdown('<div class="nexus-subtitle">Configure a multi-agent investigation and collect verified evidence.</div>', unsafe_allow_html=True)
     with st.form("research_form"):
         topic = st.text_area("Research objective", placeholder="What would you like Nexus AI to investigate?")
-        submitted = st.form_submit_button("Launch research", use_container_width=True)
+        submitted = st.form_submit_button("Launch research", width="stretch")
     if submitted:
         if not topic.strip():
             st.error("Please enter a research topic.")
@@ -260,7 +260,7 @@ elif page == "Agent Activity":
     st.markdown('<div class="nexus-title">Agent Activity</div>', unsafe_allow_html=True)
     activity = fetch_activity()
     if activity:
-        st.dataframe(pd.DataFrame(activity), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(activity), width="stretch", hide_index=True)
     else:
         st.info("No agent activity yet.")
 
@@ -269,7 +269,7 @@ elif page == "Research History":
     if sessions:
         st.dataframe(
             pd.DataFrame(sessions)[["id", "topic", "status", "sources_count", "verified_count", "created_at"]],
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
     else:
@@ -322,7 +322,7 @@ elif page == "Knowledge Library":
         ).fetchall()
     connection.close()
     if rows:
-        st.dataframe(pd.DataFrame([dict(row) for row in rows]), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame([dict(row) for row in rows]), width="stretch", hide_index=True)
     else:
         st.info("No documents found.")
 
@@ -357,7 +357,7 @@ elif page == "Analytics":
                 markers=True,
             )
             fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color="#aaaabd")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         with chart2:
             st.subheader("Source performance")
             fig = px.bar(
@@ -367,7 +367,7 @@ elif page == "Analytics":
                 barmode="group",
             )
             fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color="#aaaabd")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         chart3, chart4 = st.columns(2)
         with chart3:
@@ -375,7 +375,7 @@ elif page == "Analytics":
             status_frame = frame.groupby("status", as_index=False).size()
             fig = px.pie(status_frame, names="status", values="size", hole=.58)
             fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color="#aaaabd")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         with chart4:
             st.subheader("Evidence quality")
             rate = round((verified_total/source_total)*100) if source_total else 0
@@ -387,7 +387,7 @@ elif page == "Analytics":
                 text="Value",
             )
             fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color="#aaaabd", showlegend=False)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
             st.metric("Verification rate", f"{rate}%")
 
 elif page == "Settings":
@@ -401,7 +401,7 @@ elif page == "Settings":
     source_count = st.number_input("Default source count", 1, 20, 6)
     notifications = st.toggle("Real-time notifications", True)
     auto_pdf = st.toggle("Generate report automatically", True)
-    if st.button("Save preferences", use_container_width=True):
+    if st.button("Save preferences", width="stretch"):
         import json
         preferences = {
             "theme": theme,
