@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .env
+frontend/.env
 .venv/
 venv/
 venv312/
@@ -12,4 +13,3 @@ frontend/dist/
 
 # Local runtime data
 backend/nexus.db
-reports/

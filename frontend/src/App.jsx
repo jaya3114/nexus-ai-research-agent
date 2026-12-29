@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Activity, Archive, BarChart3, Bell, BookOpen, BrainCircuit,
   ChevronDown, CircleHelp, Clock3, Download, FileText, FolderOpen,
   Globe2, LayoutDashboard, Menu, Plus, Search, Settings, ShieldCheck,
-  Sparkles, Upload, Zap, CheckCircle2, LoaderCircle, Eye, Trash2
+  Sparkles, Upload, Zap, CheckCircle2, LoaderCircle, Eye
 } from "lucide-react";
 import {
   ResponsiveContainer, AreaChart, Area, BarChart, Bar, XAxis, YAxis,
@@ -62,9 +62,11 @@ function App() {
   useEffect(() => {
     let mounted = true;
     checkBackendHealth().then(() => mounted && setBackendStatus("online")).catch(() => mounted && setBackendStatus("offline"));
-    refreshAll().catch(() => {});
+    const initial = setTimeout(() => {
+      if (mounted) refreshAll().catch(() => {});
+    }, 0);
     const timer = setInterval(refreshAll, 5000);
-    return () => { mounted = false; clearInterval(timer); };
+    return () => { mounted = false; clearTimeout(initial); clearInterval(timer); };
   }, []);
 
   function openResearch(session) {
@@ -162,7 +164,7 @@ function StatCard({ title, value, detail, icon: Icon, tone }) {
   return <div className="stat-card"><div className={`stat-icon ${tone}`}><Icon size={20}/></div><div className="stat-content"><span>{title}</span><h2>{value}</h2><p>{detail}</p></div></div>;
 }
 
-function Overview({ sessions, analytics, setActiveNav, openResearch, activity }) {
+function Overview({ sessions, analytics, setActiveNav, openResearch }) {
   const totals = analytics?.totals || {};
   const chartData = (analytics?.recent || []).slice().reverse().map((item) => ({ name: item.topic.slice(0, 12), sources: item.sources_count, verified: item.verified_count }));
   const completeCount = sessions.filter((session) => session.status === "complete").length;
@@ -243,13 +245,13 @@ function NewResearch({ refreshAll, openResearch, setNotice, notice }) {
   </>;
 }
 
-function Workspace({ selectedSession, refreshAll, handleDownload }) {
+function Workspace({ selectedSession, handleDownload }) {
   const [detail, setDetail] = useState(null);
   useEffect(() => {
     if (!selectedSession) return;
     let alive = true;
     async function load() {
-      try { const response = await getResearch(selectedSession.id); if (alive) setDetail(response.data); } catch {}
+      try { const response = await getResearch(selectedSession.id); if (alive) setDetail(response.data); } catch { /* retry on next poll */ }
     }
     load();
     const timer = setInterval(load, 3000);
@@ -287,7 +289,7 @@ function Knowledge({ documents, refreshAll }) {
     try {
       const response = await getDocuments(query);
       setResults(response.data.items || []);
-    } catch {}
+    } catch { /* keep previous results on search error */ }
   }
   async function upload(e){const file=e.target.files?.[0];if(!file)return;setUploading(true);try{await uploadDocument(file);await refreshAll();}finally{setUploading(false);e.target.value="";}}
   const visibleDocuments = results === null ? documents : results;
